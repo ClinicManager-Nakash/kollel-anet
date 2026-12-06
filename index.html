@@ -100,7 +100,7 @@
           <div class="form-group"><fieldset>
             <legend>אופן השתתפות</legend>
             <div class="twocol">
-              <label class="choice choice-small"><input type="radio" name="frequency" value="חודשית בתיאום אישי" checked /><span>חודשית</span></label>
+              <label class="choice choice-small"><input type="radio" name="frequency" value="השתתפות חודשית" checked /><span>חודשית</span></label>
               <label class="choice choice-small"><input type="radio" name="frequency" value="חד-פעמית" /><span>חד־פעמית</span></label>
             </div>
             <div class="monthly-note" id="frequencyNote">השתתפות חודשית תוסדר בתיאום אישי, באופן שנוח לכם וללא התחייבות. הבחירה בטופס אינה מפעילה חיוב חוזר או הוראת קבע.</div>
@@ -190,7 +190,7 @@
       otherInput.required=other;
       otherInput.disabled=!other;
       document.getElementById('finalAmount').value=other?otherInput.value:choice;
-      const monthly=form.querySelector('input[name="frequency"]:checked').value==='חודשית בתיאום אישי';
+      const monthly=form.querySelector('input[name="frequency"]:checked').value==='השתתפות חודשית';
       const currentFrequency=monthly?'monthly':'one-time';
       if(lastFrequency!==currentFrequency){
         paymentMethod.innerHTML=monthly
