@@ -21,6 +21,7 @@
     .join{max-width:710px;margin:55px auto 0}.form-card{background:white;border:1px solid #e9e1d6;box-shadow:0 18px 55px #26343a0d;border-radius:22px;padding:clamp(20px,5vw,39px)}.join>p{text-align:center;color:#56676d;margin:-8px 0 27px}.join h2{text-align:center}fieldset{border:0;margin:0;padding:0;min-width:0}legend,.field-label{display:block;font-size:16px;font-weight:700;color:#26343a;margin:0 0 11px}.form-group{margin-bottom:26px}.amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.choice{cursor:pointer;position:relative;display:block}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:flex;align-items:center;justify-content:center;border:1.5px solid #e5d8c5;border-radius:12px;min-height:57px;font-weight:700;font-size:19px;background:#fffcf7;transition:.15s}.choice input:checked+span{border-color:#ac8047;background:#f8eddb;color:#744d1e;box-shadow:0 0 0 2px #ac804722}.choice input:focus-visible+span{outline:3px solid var(--ring);outline-offset:3px}.choice-small span{font-size:14px;min-height:52px;padding:8px;text-align:center}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.input{display:block;width:100%;border:1.5px solid #dedbd4;border-radius:10px;background:#fff;font:16px Arial,sans-serif;min-height:50px;padding:11px 13px;color:#26343a}.input::placeholder{color:#91999b}textarea.input{min-height:90px;resize:vertical}.hint{color:#6d7678;font-size:13px;margin-top:8px}.payment-instructions{font-size:17px;font-weight:700;line-height:1.8;color:#173b4a;background:#eef5f6;border:2px solid #aac4cb;border-right:5px solid #b18a51;border-radius:12px;padding:14px 17px;margin-top:14px;white-space:pre-line}.disclaimer{font-size:14px;color:#657477;background:#f5f7f6;padding:14px 16px;border-radius:10px;margin:20px 0}.smallprint{font-size:12px;color:#768083;text-align:center;margin:14px 0 0}.hidden{display:none!important}.error{display:none;color:#9b312d;font-size:13px;margin-top:6px}.footer{text-align:center;font-size:13px;color:#727978;padding-top:35px}.footer strong{color:#35494d}
     .monthly-note{background:#fff7e7;border:1px solid #e9d4a9;border-right:4px solid #b18a51;border-radius:10px;color:#684718;font-size:14px;font-weight:700;line-height:1.65;padding:12px 14px;margin-top:13px}
     .privacy-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#364a52;margin:15px 0}.privacy-consent input{width:19px;height:19px;flex:none;accent-color:#8b622f;margin-top:4px}
+    .form-backup{margin-top:18px;border:1px solid #d9e3e6;background:#f5fafb;border-radius:12px;padding:17px;text-align:center}.form-backup p{margin:0 0 10px;font-size:15px;color:#263e49}.form-backup button{border:1.5px solid #537584;background:transparent;color:#234557;border-radius:10px;min-height:46px;padding:10px 18px;font:700 16px Arial,sans-serif;cursor:pointer}.form-backup button:hover{background:#e6f0f3}.form-backup button:focus-visible{outline:3px solid #cfad77;outline-offset:2px}.form-backup .hint{margin:9px 0 0;font-size:12px;color:#586e78}
 .hero .wrap.hero-layout{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:42px;padding:64px 28px 70px;text-align:right}
     .hero-cover{float:right;width:170px;max-width:37%;margin:0 0 16px 21px;display:block;border-radius:12px;box-shadow:0 12px 30px #0005;border:1px solid #ffffff45;overflow:hidden}.hero-content .stats{clear:both}
     .hero-content{min-width:0}.hero-content h1{font-size:clamp(38px,4.1vw,58px);margin:0 0 19px;max-width:none}.hero-content p{margin:0 0 25px;max-width:590px;font-size:18px}
@@ -161,8 +162,13 @@
           <div class="form-group"><label class="field-label" for="notes">הערה נוספת (לא חובה)</label><textarea class="input" name="notes" id="notes" maxlength="400" placeholder="בקשה מיוחדת או פרטים שחשוב שנדע"></textarea></div>
           <input type="hidden" name="selected_amount_ils" id="finalAmount" value="50" />
           <div class="disclaimer">הטופס הוא בקשת שותפות בלבד ואינו מבצע חיוב. בבחירת אשראי או ביט תישלח דרישת תשלום; בבחירת העברה בנקאית יש לבצע את ההעברה בהתאם לפרטים המוצגים. קבלת הכסף נבדקת לאחר מכן.</div>
-          <label class="privacy-consent"><input type="checkbox" name="privacy_consent" value="אישור שימוש בפרטים לצורך בקשת השותפות" required /> <span>אני מאשר/ת שימוש בפרטים שמסרתי לצורך טיפול בבקשת השותפות ויצירת קשר, לרבות העברתם באמצעות שירות FormSubmit לשליחת המייל.</span></label>
+          <label class="privacy-consent"><input type="checkbox" name="privacy_consent" value="אישור שימוש בפרטים לצורך בקשת השותפות" required /> <span>אני מאשר/ת שימוש בפרטים שמסרתי לצורך טיפול בבקשת השותפות ויצירת קשר, לרבות העברתם באמצעות שירות FormSubmit או יישום המייל לצורך שליחת הבקשה.</span></label>
           <button class="button" type="submit" id="submitBtn" style="width:100%">שליחת בקשת שותפות</button>
+          <div class="form-backup" aria-label="דרך חלופית לשליחת הבקשה">
+            <p><strong>נתקלתם בתקלה בשליחת הטופס?</strong> אפשר לשלוח את פרטי הבקשה ישירות במייל.</p>
+            <button type="button" id="backupEmailBtn">שליחת הבקשה במייל</button>
+            <p class="hint">ייפתח יישום המייל עם הפרטים שמילאתם. יש ללחוץ שם על ״שליחה״ כדי שהבקשה תגיע אלינו. אם לא נפתח מייל, ניתן לשלוח ידנית לכתובת <a href="mailto:eliyahunakash@gmail.com">eliyahunakash@gmail.com</a>.</p>
+          </div>
           <p class="smallprint">פרטיכם ישמשו לטיפול בבקשה בלבד ויועברו דרך שירות FormSubmit, המספק את מערכת משלוח הטפסים. אין להזין כאן פרטי אשראי או מידע רפואי אישי. ניתן לפנות למארגן הכולל בכל שאלה בנוגע לפרטים שנמסרו.</p>
         </form>
       </div>
@@ -214,6 +220,37 @@
       const dedicated=dedSelect.value!=='ללא הקדשה נוספת';dedWrap.classList.toggle('hidden',!dedicated);dedName.disabled=!dedicated;dedDate.disabled=!dedicated;
     }
     form.addEventListener('change',sync);otherInput.addEventListener('input',sync);sync();
+    const backupEmailBtn=document.getElementById('backupEmailBtn');
+    backupEmailBtn.addEventListener('click',()=>{
+      sync();
+      if(!form.reportValidity())return;
+      const amount=Number(document.getElementById('finalAmount').value);
+      if(!Number.isInteger(amount)||amount<1){alert('נא לבחור סכום שותפות תקין');return;}
+      const frequency=form.querySelector('input[name="frequency"]:checked')?.value||'';
+      const transfer=form.querySelector('input[name="transfer_status"]:checked')?.value||'';
+      const dedication=dedSelect.value;
+      const lines=[
+        'שלום, ברצוני לשלוח בקשת שותפות לכולל מוצאי שבת לעילוי נשמת אנט בת כרמלה ז״ל.',
+        '',
+        'שם: '+document.getElementById('fullName').value.trim(),
+        'טלפון: '+document.getElementById('phone').value.trim(),
+        'דוא״ל: '+document.getElementById('email').value.trim(),
+        'השתתפות: '+frequency,
+        'סכום: '+amount+' ₪',
+        'אמצעי תשלום: '+paymentMethod.value,
+        transfer?'מצב העברה בנקאית: '+transfer:'',
+        'הקדשה: '+dedication,
+        dedication!=='ללא הקדשה נוספת'&&dedName.value.trim()?'שם להקדשה: '+dedName.value.trim():'',
+        dedication!=='ללא הקדשה נוספת'&&dedDate.value?'מוצאי שבת מבוקש: '+dedDate.value:'',
+        document.getElementById('notes').value.trim()?'הערות: '+document.getElementById('notes').value.trim():'',
+        '',
+        'זוהי בקשת שותפות בלבד ואינה מהווה אישור תשלום.'
+      ].filter((line)=>line!==false);
+      const subject=encodeURIComponent('בקשת שותפות לכולל – אנט בת כרמלה');
+      const body=encodeURIComponent(lines.join('\n'));
+      window.location.href='mailto:eliyahunakash@gmail.com?subject='+subject+'&body='+body;
+    });
+
     form.addEventListener('submit',(event)=>{
       sync();
       const amount=Number(document.getElementById('finalAmount').value);
