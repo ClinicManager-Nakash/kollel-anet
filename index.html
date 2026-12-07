@@ -23,6 +23,7 @@
     .privacy-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#364a52;margin:15px 0}.privacy-consent input{width:19px;height:19px;flex:none;accent-color:#8b622f;margin-top:4px}
     .submit-notice{margin:14px 0 12px;padding:12px 14px;background:#fff8e9;border:1px solid #dfc69c;border-right:4px solid #a78344;border-radius:10px;color:#503f29;font-size:14px;line-height:1.7}.submit-notice strong{font-weight:800}
     .form-backup{margin-top:18px;border:1px solid #d9e3e6;background:#f5fafb;border-radius:12px;padding:17px;text-align:center}.form-backup p{margin:0 0 10px;font-size:15px;color:#263e49}.form-backup button{border:1.5px solid #537584;background:transparent;color:#234557;border-radius:10px;min-height:46px;padding:10px 18px;font:700 16px Arial,sans-serif;cursor:pointer}.form-backup button:hover{background:#e6f0f3}.form-backup button:focus-visible{outline:3px solid #cfad77;outline-offset:2px}.form-backup .hint{margin:9px 0 0;font-size:12px;color:#586e78}
+    .backup-email-panel{border-top:1px solid #ccdce1;margin-top:16px;padding-top:14px;text-align:right}.backup-email-panel .backup-email-status{margin:0 0 12px;font-size:15px;font-weight:700;color:#315a39}.backup-email-panel .backup-email-status.error{color:#ab3c2a}.backup-email-text{width:100%;min-height:175px;resize:vertical;direction:rtl;line-height:1.5;font-size:14px;box-sizing:border-box}.backup-email-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.backup-email-actions .backup-gmail-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#234557;color:#fff;border-radius:10px;min-height:46px;padding:10px 15px;font-weight:700;font-size:15px;box-sizing:border-box}.backup-email-actions .backup-gmail-link:hover{background:#173542}.backup-email-actions .backup-gmail-link:focus-visible{outline:3px solid #cfad77;outline-offset:2px}.backup-email-actions button{padding:10px 15px;font-size:15px}
 .hero .wrap.hero-layout{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:42px;padding:64px 28px 70px;text-align:right}
     .hero-cover{float:right;width:170px;max-width:37%;margin:0 0 16px 21px;display:block;border-radius:12px;box-shadow:0 12px 30px #0005;border:1px solid #ffffff45;overflow:hidden}.hero-content .stats{clear:both}
     .hero-content{min-width:0}.hero-content h1{font-size:clamp(38px,4.1vw,58px);margin:0 0 19px;max-width:none}.hero-content p{margin:0 0 25px;max-width:590px;font-size:18px}
@@ -164,14 +165,24 @@
           <input type="hidden" name="selected_amount_ils" id="finalAmount" value="50" />
           <div class="disclaimer">הטופס הוא בקשת שותפות בלבד ואינו מבצע חיוב. בבחירת אשראי או ביט תישלח דרישת תשלום; בבחירת העברה בנקאית יש לבצע את ההעברה בהתאם לפרטים המוצגים. קבלת הכסף נבדקת לאחר מכן.</div>
           <label class="privacy-consent"><input type="checkbox" name="privacy_consent" value="אישור שימוש בפרטים לצורך בקשת השותפות" required /> <span>אני מאשר/ת שימוש בפרטים שמסרתי לצורך טיפול בבקשת השותפות ויצירת קשר, לרבות העברתם באמצעות שירות FormSubmit או יישום המייל לצורך שליחת הבקשה.</span></label>
-          <div class="submit-notice" role="note"><strong>חשוב לדעת לפני השליחה:</strong> אם לאחר הלחיצה על ״שליחת בקשת שותפות״ מופיעה הודעת שגיאה, לחצו על כפתור <strong>״חזרה״ בדפדפן</strong> כדי לשוב לטופס, ואז לחצו על <strong>״שליחת הבקשה במייל״</strong> שמופיע ממש מתחת לכפתור השליחה.</div>
+          <div class="submit-notice" role="note"><strong>חשוב לדעת לפני השליחה:</strong> אם לאחר הלחיצה על ״שליחת בקשת שותפות״ מופיעה הודעת שגיאה, לחצו על כפתור <strong>״חזרה״ בדפדפן</strong> כדי לשוב לטופס, ואז לחצו על <strong>״הכנת הבקשה לשליחה במייל״</strong> שמופיע ממש מתחת לכפתור השליחה. בחרו בפתיחת Gmail או בהעתקת פרטי הבקשה.</div>
           <button class="button" type="submit" id="submitBtn" style="width:100%">שליחת בקשת שותפות</button>
           <div class="form-backup" aria-label="דרך חלופית לשליחת הבקשה">
-            <p><strong>נתקלתם בתקלה בשליחת הטופס?</strong> אפשר לשלוח את פרטי הבקשה ישירות במייל.</p>
-            <button type="button" id="backupEmailBtn">שליחת הבקשה במייל</button>
-            <p class="hint">ייפתח יישום המייל עם הפרטים שמילאתם. יש ללחוץ שם על ״שליחה״ כדי שהבקשה תגיע אלינו. אם לא נפתח מייל, ניתן לשלוח ידנית לכתובת <a href="mailto:eliyahunakash@gmail.com">eliyahunakash@gmail.com</a>.</p>
+            <p><strong>השליחה הרגילה לא הצליחה?</strong> אפשר לשלוח את פרטי הבקשה ישירות במייל, ללא תלות בשירות הטפסים.</p>
+            <button type="button" id="backupEmailBtn" aria-controls="backupEmailPanel" aria-expanded="false">הכנת הבקשה לשליחה במייל</button>
+            <div class="backup-email-panel hidden" id="backupEmailPanel">
+              <p class="backup-email-status" id="backupEmailStatus" role="status">הבקשה מוכנה. היא עדיין לא נשלחה.</p>
+              <label class="field-label" for="backupEmailText">פרטי הבקשה לשליחה</label>
+              <textarea class="input backup-email-text" id="backupEmailText" readonly rows="9" dir="rtl"></textarea>
+              <div class="backup-email-actions">
+                <a class="backup-gmail-link" id="backupGmailLink" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/">פתיחת Gmail עם הבקשה</a>
+                <button type="button" id="backupCopyBtn">העתקת פרטי הבקשה</button>
+              </div>
+              <p class="hint" id="backupCopyStatus" role="status"></p>
+              <p class="hint"><strong>שימו לב:</strong> הבקשה לא נשלחת אוטומטית. ב־Gmail יש ללחוץ על ״שליחה״. מי שאינו משתמש ב־Gmail יכול להעתיק את הפרטים ולשלוח אותם מתוך שירות המייל שלו אל <strong>eliyahunakash@gmail.com</strong>.</p>
+            </div>
           </div>
-          <p class="smallprint">פרטיכם ישמשו לטיפול בבקשה בלבד ויועברו דרך שירות FormSubmit, המספק את מערכת משלוח הטפסים. אין להזין כאן פרטי אשראי או מידע רפואי אישי. ניתן לפנות למארגן הכולל בכל שאלה בנוגע לפרטים שנמסרו.</p>
+          <p class="smallprint">פרטיכם ישמשו לטיפול בבקשה בלבד. בשליחה רגילה הם מועברים דרך שירות FormSubmit; באפשרות הגיבוי המייל נשלח רק לאחר שתלחצו על ״שליחה״ בשירות הדוא״ל שלכם. אין להזין כאן פרטי אשראי או מידע רפואי אישי. ניתן לפנות למארגן הכולל בכל שאלה בנוגע לפרטים שנמסרו.</p>
         </form>
       </div>
     </section>
@@ -223,11 +234,23 @@
     }
     form.addEventListener('change',sync);otherInput.addEventListener('input',sync);sync();
     const backupEmailBtn=document.getElementById('backupEmailBtn');
-    backupEmailBtn.addEventListener('click',()=>{
+    const backupEmailPanel=document.getElementById('backupEmailPanel');
+    const backupEmailStatus=document.getElementById('backupEmailStatus');
+    const backupEmailText=document.getElementById('backupEmailText');
+    const backupGmailLink=document.getElementById('backupGmailLink');
+    const backupCopyBtn=document.getElementById('backupCopyBtn');
+    const backupCopyStatus=document.getElementById('backupCopyStatus');
+    function prepareBackupEmail(){
       sync();
-      if(!form.reportValidity())return;
       const amount=Number(document.getElementById('finalAmount').value);
-      if(!Number.isInteger(amount)||amount<1){alert('נא לבחור סכום שותפות תקין');return;}
+      if(!form.checkValidity()||!Number.isInteger(amount)||amount<1){
+        backupEmailStatus.textContent='כדי להכין את המייל, נא להשלים תחילה את שדות החובה בטופס ולאשר את השימוש בפרטים.';
+        backupEmailStatus.classList.add('error');
+        backupEmailText.value='';
+        backupGmailLink.classList.add('hidden');
+        backupCopyBtn.disabled=true;
+        return false;
+      }
       const frequency=form.querySelector('input[name="frequency"]:checked')?.value||'';
       const transfer=form.querySelector('input[name="transfer_status"]:checked')?.value||'';
       const dedication=dedSelect.value;
@@ -247,10 +270,52 @@
         document.getElementById('notes').value.trim()?'הערות: '+document.getElementById('notes').value.trim():'',
         '',
         'זוהי בקשת שותפות בלבד ואינה מהווה אישור תשלום.'
-      ].filter((line)=>line!==false);
-      const subject=encodeURIComponent('בקשת שותפות לכולל – אנט בת כרמלה');
-      const body=encodeURIComponent(lines.join('\n'));
-      window.location.href='mailto:eliyahunakash@gmail.com?subject='+subject+'&body='+body;
+      ].filter(Boolean);
+      const body=lines.join('\n');
+      backupEmailText.value=body;
+      const params=new URLSearchParams({
+        view:'cm',
+        fs:'1',
+        to:'eliyahunakash@gmail.com',
+        su:'בקשת שותפות לכולל – אנט בת כרמלה',
+        body
+      });
+      backupGmailLink.href='https://mail.google.com/mail/?'+params.toString();
+      backupGmailLink.classList.remove('hidden');
+      backupCopyBtn.disabled=false;
+      backupEmailStatus.textContent='הבקשה מוכנה. היא עדיין לא נשלחה – בחרו כיצד לשלוח אותה:';
+      backupEmailStatus.classList.remove('error');
+      return true;
+    }
+    backupEmailBtn.addEventListener('click',()=>{
+      const wasClosed=backupEmailPanel.classList.contains('hidden');
+      backupEmailPanel.classList.remove('hidden');
+      backupEmailBtn.setAttribute('aria-expanded','true');
+      backupCopyStatus.textContent='';
+      const prepared=prepareBackupEmail();
+      if(wasClosed||!prepared)backupEmailPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    form.addEventListener('input',()=>{
+      if(!backupEmailPanel.classList.contains('hidden'))prepareBackupEmail();
+    });
+    form.addEventListener('change',()=>{
+      if(!backupEmailPanel.classList.contains('hidden'))prepareBackupEmail();
+    });
+    backupCopyBtn.addEventListener('click',async()=>{
+      if(!prepareBackupEmail())return;
+      const message='אל: eliyahunakash@gmail.com\nנושא: בקשת שותפות לכולל – אנט בת כרמלה\n\n'+backupEmailText.value;
+      let copied=false;
+      try{
+        if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message);copied=true;}
+      }catch(error){}
+      if(!copied){
+        backupEmailText.focus();
+        backupEmailText.select();
+        try{copied=document.execCommand('copy');}catch(error){}
+      }
+      backupCopyStatus.textContent=copied
+        ?'הפרטים הועתקו. פתחו את שירות המייל שלכם, הדביקו את הפרטים ולחצו על ״שליחה״.'
+        :'אפשר לסמן ולהעתיק את הטקסט שבתיבה ולשלוח אותו ידנית לכתובת המייל המופיעה כאן.';
     });
 
     form.addEventListener('submit',(event)=>{
